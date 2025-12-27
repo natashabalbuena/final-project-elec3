@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Cocktail Finder — TheCocktailDB</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="style.css" />
+	<meta name="description" content="Search cocktails, filter by category or alcoholic type, and view full recipes using TheCocktailDB." />
+</head>
+<body>
+	<div class="app">
+		<header class="topbar">
+			<div class="brand">
+				<span class="dot"></span>
+				<h1>Cocktail Finder</h1>
+			</div>
+			<div class="actions">
+				<button id="theme-toggle" class="btn ghost" type="button" aria-pressed="true">Dark mode</button>
+				<button id="random-btn" class="btn">Random</button>
+			</div>
+		</header>
+
+		<section class="controls">
+			<form id="search-form" class="search" role="search">
+				<label class="sr-only" for="q">Search Cocktails</label>
+				<input id="q" name="q" type="text" placeholder="Search by name e.g. Margarita" autocomplete="off" />
+				<button type="submit" class="btn">Search</button>
+			</form>
+			<div class="filters">
+				<label>
+					<span class="label">Category</span>
+					<select id="category"></select>
+				</label>
+				<label>
+					<span class="label">Alcoholic</span>
+					<select id="alcoholic"></select>
+				</label>
+				<button id="clear-filters" class="btn ghost">Clear</button>
+			</div>
+			<p id="status" class="status" role="status">Type a name or choose filters.</p>
+		</section>
+
+		<main>
+			<div id="results" class="grid" aria-live="polite"></div>
+		</main>
+	</div>
+
+	<div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+		<div class="modal__dialog" role="document">
+			<button id="modal-close" class="modal__close" aria-label="Close">✕</button>
+			<div id="modal-content" class="modal__content"></div>
+		</div>
+		<div class="modal__backdrop"></div>
+	</div>
+
+	<script src="script.js"></script>
+	<!-- TheCocktailDB v1 public API is free and does not require an API key. -->
+	<!-- Docs: https://www.thecocktaildb.com/api.php -->
+    
+</body>
+</html>
